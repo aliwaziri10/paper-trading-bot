@@ -92,9 +92,10 @@ def report(rows):
     return "\n".join(out) + "\n"
 
 if __name__ == "__main__":
+    from researched import researched
     rows = fetch()
     if len(rows) < 3000:
         raise SystemExit(f"Too little data: {len(rows)} days")
-    text = report(rows)
+    text = report(rows) + researched(rows)
     open("RESULTS.md", "w").write(text)
     print(text)
