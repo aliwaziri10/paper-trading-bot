@@ -1,0 +1,23 @@
+name: History test
+on:
+  workflow_dispatch:
+  push:
+    paths: ["backtest.py", ".github/workflows/history-test.yml"]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python backtest.py
+      - name: Save results
+        run: |
+          git config user.name "history-test"
+          git config user.email "actions@users.noreply.github.com"
+          git add RESULTS.md
+          git diff --cached --quiet || (git commit -m "History test results" && git push)
